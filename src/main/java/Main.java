@@ -20,6 +20,7 @@ public class Main {
         while (wybor != 0) {
             System.out.println("\n===== MENU APLIKACJI =====");
             System.out.println("1 - Dodaj nowego studenta");
+            System.out.println("2 - Wyświetl studentów");
             System.out.println("0 - Wyjście");
             System.out.print("Twój wybór: ");
 
@@ -43,6 +44,19 @@ public class Main {
                         System.out.println("Błąd zapisu do pliku.");
                     }
                     break;
+                
+                case 2:
+                    System.out.println("Wyświetlanie studentów:");
+                    try {
+                      var students = s.getStudents();
+                      for (Student current : students) {
+                          System.out.println(current.ToString());
+                      }
+                    } catch (IOException e) {
+                      System.out.println("Błąd podczas odczytu pliku.");
+                    }
+                    break;
+
 
                 case 0:
                     System.out.println("Zamykanie aplikacji...");
