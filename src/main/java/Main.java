@@ -10,18 +10,37 @@ Kod bazowy programu Commit4_0:
 import java.io.IOException;
 
 class Main {
-  public static void main(String[] args) {
-    try {
-      Service s = new Service();
-      s.addStudent(new Student("Krzysztof", 20));
-      s.addStudent(new Student("Janusz", 40));
+    public static void main(String[] args) {
+        try {
+            Service s = new Service();
 
-      var students = s.getStudents();
-      for(Student current : students) {
-        System.out.println(current.ToString());
-      }
-    } catch (IOException e) {
+            // Dodawanie studentów – zgodnie z Twoim oryginalnym kodem
+            s.addStudent(new Student("Krzysztof", 20));
+            s.addStudent(new Student("Janusz", 40));
 
+            // Wypisywanie wszystkich studentów
+            var students = s.getStudents();
+            for (Student current : students) {
+                System.out.println(current.ToString());
+            }
+
+        } catch (IOException e) {
+            System.out.println("Błąd pliku.");
+        }
     }
-  }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       
