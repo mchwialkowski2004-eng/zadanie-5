@@ -8,27 +8,54 @@ Kod bazowy programu Commit4_0:
 */
 
 import java.io.IOException;
+import java.util.Scanner;
 
-class Main {
+public class Main {
     public static void main(String[] args) {
-        try {
-            Service s = new Service();
 
-            // Dodawanie studentów – zgodnie z Twoim oryginalnym kodem
-            s.addStudent(new Student("Krzysztof", 20));
-            s.addStudent(new Student("Janusz", 40));
+        Service s = new Service();
+        Scanner scanner = new Scanner(System.in);
+        int wybor = -1;
 
-            // Wypisywanie wszystkich studentów
-            var students = s.getStudents();
-            for (Student current : students) {
-                System.out.println(current.ToString());
+        while (wybor != 0) {
+            System.out.println("\n===== MENU APLIKACJI =====");
+            System.out.println("1 - Dodaj nowego studenta");
+            System.out.println("0 - Wyjście");
+            System.out.print("Twój wybór: ");
+
+            wybor = scanner.nextInt();
+            scanner.nextLine(); // czyszczenie bufora
+
+            switch (wybor) {
+
+                case 1:
+                    System.out.print("Podaj imię studenta: ");
+                    String name = scanner.nextLine();
+
+                    System.out.print("Podaj wiek studenta: ");
+                    int age = scanner.nextInt();
+                    scanner.nextLine();
+
+                    try {
+                        s.addStudent(new Student(name, age));
+                        System.out.println("Student został dodany!");
+                    } catch (IOException e) {
+                        System.out.println("Błąd zapisu do pliku.");
+                    }
+                    break;
+
+                case 0:
+                    System.out.println("Zamykanie aplikacji...");
+                    break;
+
+                default:
+                    System.out.println("Nieprawidłowy wybór!");
             }
+        }
 
-        } catch (IOException e) {
-            System.out.println("Błąd pliku.");
         }
     }
-}
+
 
 
 
