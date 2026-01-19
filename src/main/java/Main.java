@@ -21,7 +21,7 @@ public class Main {
             System.out.println("\n===== MENU APLIKACJI =====");
             System.out.println("1 - Dodaj  studenta");
             System.out.println("2 - Wyświetl  studentów");
-            
+            System.out.println("3 - Znajdź studenta po imieniu");
             System.out.println("0 - Wyjście");
             System.out.print("Twój wybór: ");
 
@@ -41,7 +41,7 @@ public class Main {
                     int age = scanner.nextInt();
                     scanner.nextLine();
 
-                    System.out.print("Podaj datę urodzenia studenta: ");   
+                    System.out.print("Podaj datę urodzenia studenta(dd.mm.rrrr): ");   
                     String birthDate = scanner.nextLine();
 
                     try {
@@ -63,6 +63,17 @@ public class Main {
                         System.out.println("Błąd podczas odczytu pliku.");
                     }
                     break;
+
+                    case 3:
+                    System.out.print("Podaj imię studenta do wyszukania: ");
+                    String searchName = scanner.nextLine();
+                    Student foundStudent = s.findStudentByName(searchName);
+                    if (foundStudent != null)
+                        System.out.println("Znaleziono studenta: " + foundStudent.ToString());
+                    else
+                        System.out.println("Nie znaleziono studenta o podanym imieniu.");
+                    break;
+                    
 
                 case 0:
                     System.out.println("Zamykanie aplikacji...");
