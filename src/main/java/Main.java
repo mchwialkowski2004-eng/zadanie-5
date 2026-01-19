@@ -21,6 +21,7 @@ public class Main {
             System.out.println("\n===== MENU APLIKACJI =====");
             System.out.println("1 - Dodaj  studenta");
             System.out.println("2 - Wyświetl  studentów");
+            
             System.out.println("0 - Wyjście");
             System.out.print("Twój wybór: ");
 
@@ -40,8 +41,11 @@ public class Main {
                     int age = scanner.nextInt();
                     scanner.nextLine();
 
+                    System.out.print("Podaj datę urodzenia studenta: ");   
+                    String birthDate = scanner.nextLine();
+
                     try {
-                        s.addStudent(new Student(name, surname, age));
+                        s.addStudent(new Student(name, surname, age, birthDate));
                         System.out.println("Student został dodany!");
                     } catch (IOException e) {
                         System.out.println("Błąd zapisu do pliku.");

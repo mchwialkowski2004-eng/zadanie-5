@@ -13,3 +13,4 @@ Janusz 40
 
 mariusz  33
 mariusz kowalski 23
+Mariusz Badawka 22 1.12.2004
